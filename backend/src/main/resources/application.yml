@@ -1,0 +1,41 @@
+server:
+  port: ${PORT:4000}
+
+spring:
+  application:
+    name: krikbuzz-live-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:mysql://localhost:3306/krikbuzz_live?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DATABASE_USERNAME:root}
+    password: ${DATABASE_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+krikbuzz:
+  cors:
+    allowed-origins: ${CORS_ORIGINS:*}
+  jwt:
+    secret: ${JWT_SECRET:dev-krikbuzz-jwt-secret-replace-in-production-32chars}
+    expiration-ms: ${JWT_EXPIRATION_MS:604800000}
+  admin:
+    email: ${ADMIN_EMAIL:admin@krikbuzz.live}
+    password: ${ADMIN_PASSWORD:ChangeMeAdmin123!}
+    name: ${ADMIN_NAME:Match Referee}
+  simulator:
+    enabled: ${SIMULATOR_ENABLED:true}
+    interval-ms: ${SIMULATOR_INTERVAL_MS:2500}
+    demo-max-overs: ${DEMO_MAX_OVERS:10}
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    model: ${GEMINI_MODEL:gemini-3.5-flash-lite}
+    timeout-ms: ${GEMINI_TIMEOUT_MS:4500}

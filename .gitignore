@@ -1,0 +1,23 @@
+# Java / Maven
+target/
+.mvn/
+*.jar
+*.class
+*.log
+
+# Node.js / React
+node_modules/
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+
+# IDE settings
+.idea/
+*.iml
+.vscode/
+
+# Operating system
+.DS_Store
